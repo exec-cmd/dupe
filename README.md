@@ -1,6 +1,6 @@
 <div align="center">
+  <img src="assets/logo.svg" alt="dupe logo" width="128" />
   <h1>dupe</h1>
-  <img src="assets/logo.svg" alt="dupe" width="320" />
   <p>Find and remove duplicate files by content. Fast, tiny, one binary.</p>
 
   <p>
@@ -30,9 +30,13 @@
 
 ## Screenshots
 
-![dupe deduplication](assets/screenshots/dedup.png)
+<p align="center">
+  <img src="assets/screenshots/dedup.png" alt="dupe deduplication" width="820" />
+</p>
 
-![dupe help](assets/screenshots/help.png)
+<p align="center">
+  <img src="assets/screenshots/help.png" alt="dupe CLI help" width="820" />
+</p>
 
 ## Install
 
@@ -48,36 +52,35 @@ curl -fsSL https://raw.githubusercontent.com/exec-cmd/dupe/main/install.sh | sh
 irm https://raw.githubusercontent.com/exec-cmd/dupe/main/install.ps1 | iex
 ```
 
-The installer lets you confirm or customize the target directory (default `~/.local/bin` on Linux/macOS, `%LOCALAPPDATA%\dupe` on Windows) and downloads the matching release binary.
+The interactive installer detects your platform, lets you confirm or change the target directory (`~/.local/bin` on Linux/macOS, `%LOCALAPPDATA%\dupe` on Windows), and downloads the latest release binary.
 
 ### Other methods
 
-**Go:**
+**GitHub Releases:** download a prebuilt binary from [Releases](https://github.com/exec-cmd/dupe/releases).
+
+**Go install:**
 
 ```sh
 go install github.com/exec-cmd/dupe/cmd/dupe@latest
 ```
 
-**GitHub Releases:** download a prebuilt binary from [Releases](https://github.com/exec-cmd/dupe/releases).
-
 **Build from source:**
 
 ```sh
-git clone https://github.com/exec-cmd/dupe && cd dupe
+git clone https://github.com/exec-cmd/dupe.git
+cd dupe
 make build        # -> build/bin/dupe
 ```
 
 ## Usage
 
 ```sh
-dupe dedup <dir> [-d <depth>]
+dupe dedup <dir> [flags]
 ```
 
-| Flag | Default | Meaning |
-|------|---------|---------|
-| `-d`, `--depth` | `0` | How many levels of subdirectories to descend into. `0` = only `<dir>` itself. |
-
-Examples:
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-d`, `--depth` | `0` | Subdirectory depth to descend into (`0` = target directory only). |
 
 ```sh
 dupe dedup ~/Downloads        # top level only

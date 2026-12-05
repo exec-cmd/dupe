@@ -1,6 +1,6 @@
 <div align="center">
+  <img src="assets/logo.svg" alt="Логотип dupe" width="128" />
   <h1>dupe</h1>
-  <img src="assets/logo.svg" alt="dupe" width="320" />
   <p>Поиск и удаление дубликатов файлов по содержимому. Быстро, компактно, один бинарник.</p>
 
   <p>
@@ -19,20 +19,24 @@
 
 ## О программе
 
-`dupe` обходит каталог, считает SHA-256 каждого файла и удаляет все файлы, содержимое которых уже встречалось. Остаётся первый найденный файл.
+`dupe` сканирует каталог, считает SHA-256 для каждого файла и удаляет все файлы, содержимое которых уже встречалось. Первый найденный файл сохраняется.
 
-- **Сравнение по содержимому** — проверяет SHA-256 хеш, не зависит от имён файлов.
-- **Управляемая глубина** — флаг `-d` / `--depth` задаёт глубину обхода (`0` = только сам каталог).
-- **Один бинарник** — без внешних зависимостей, готовые сборки под Linux, macOS и Windows.
+- **Сравнение по содержимому** — файлы сопоставляются по SHA-256 независимо от имён.
+- **Управляемая рекурсия** — глубина обхода задаётся через `-d` / `--depth` (`0` = только целевой каталог).
+- **Один бинарник** — без внешних зависимостей, готовые сборки для Linux, macOS и Windows.
 
 > [!WARNING]
-> Удаление **безвозвратное**. Режима «сухого прогона» и корзины нет. Сначала сделайте резервную копию.
+> Удаление **необратимо**. Нет режима пробного запуска и корзины. Сделайте резервную копию перед запуском.
 
 ## Скриншоты
 
-![Дедупликация в dupe](assets/screenshots/dedup.png)
+<p align="center">
+  <img src="assets/screenshots/dedup.png" alt="Удаление дубликатов в dupe" width="820" />
+</p>
 
-![Справка dupe](assets/screenshots/help.png)
+<p align="center">
+  <img src="assets/screenshots/help.png" alt="Справка CLI dupe" width="820" />
+</p>
 
 ## Установка
 
@@ -48,38 +52,37 @@ curl -fsSL https://raw.githubusercontent.com/exec-cmd/dupe/main/install.sh | sh
 irm https://raw.githubusercontent.com/exec-cmd/dupe/main/install.ps1 | iex
 ```
 
-Установщик позволяет подтвердить или указать каталог установки (по умолчанию `~/.local/bin` на Linux/macOS и `%LOCALAPPDATA%\dupe` на Windows) и скачивает готовый бинарник из релизов.
+Интерактивный установщик определяет платформу, позволяет подтвердить или изменить каталог установки (`~/.local/bin` на Linux/macOS, `%LOCALAPPDATA%\dupe` на Windows) и скачивает актуальный бинарник.
 
 ### Другие способы
 
-**Go:**
+**GitHub Releases:** скачайте готовый бинарник со страницы [релизов](https://github.com/exec-cmd/dupe/releases).
+
+**Go install:**
 
 ```sh
 go install github.com/exec-cmd/dupe/cmd/dupe@latest
 ```
 
-**GitHub Releases:** скачайте готовый бинарник из [Releases](https://github.com/exec-cmd/dupe/releases).
-
 **Сборка из исходников:**
 
 ```sh
-git clone https://github.com/exec-cmd/dupe && cd dupe
+git clone https://github.com/exec-cmd/dupe.git
+cd dupe
 make build        # -> build/bin/dupe
 ```
 
 ## Использование
 
 ```sh
-dupe dedup <dir> [-d <depth>]
+dupe dedup <dir> [flags]
 ```
 
-| Флаг | По умолчанию | Значение |
-|------|--------------|----------|
-| `-d`, `--depth` | `0` | На сколько уровней вложенных каталогов спускаться. `0` = только сам `<dir>`. |
-
-Примеры:
+| Флаг | По умолчанию | Описание |
+| --- | --- | --- |
+| `-d`, `--depth` | `0` | Глубина обхода подкаталогов (`0` = только целевой каталог). |
 
 ```sh
 dupe dedup ~/Downloads        # только верхний уровень
-dupe dedup ~/Photos -d 3      # три уровня вглубь
+dupe dedup ~/Photos -d 3      # до трёх уровней вглубь
 ```
